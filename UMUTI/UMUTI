@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Умуті: Шкільна Чума</title>
+<style>
+body { font-family: Arial, sans-serif; background: #fff0f5; color: #333; padding: 20px; }
+h1 { color: #b300b3; }
+button { margin: 5px; padding: 10px 15px; font-size: 16px; cursor: pointer; }
+#game { margin-top: 20px; }
+</style>
+</head>
+<body>
+<h1>Умуті: Шкільна Чума</h1>
+<div id="game"></div>
+
+<script>
+const game = document.getElementById('game');
+
+const scenes = {
+  start: {
+    text: "Умуті прокидається і відчуває, що наклав цеглин.",
+    choices: [
+      { text: "Помитися", next: "wash" },
+      { text: "Роздати дар у школі", next: "gift" }
+    ]
+  },
+  wash: {
+    text: "З нього сходить шкіра.",
+    choices: [
+      { text: "Переграти", next: "start" }
+    ],
+    ending: "Умуті стає гладким і блискучим, як нова лисина на футбольному м’ячі. Вчителі аплодують, а сам Умуті шкодує, що не встиг помітити свій власний ніс."
+  },
+  gift: {
+    text: "Усі починають страшенно смердіти какашками. Починається танцювальна чума — ніхто не може зупинитись! Анатолій Петренко починає танцювати з Умуті.",
+    choices: [
+      { text: "Поцілувати Анатолія Петренка", next: "kiss" },
+      { text: "Утекти", next: "run" }
+    ]
+  },
+  kiss: {
+    text: "",
+    choices: [
+      { text: "Переграти", next: "start" }
+    ],
+    ending: "Умуті і Анатолій закохуються в один запах один одного і одружуються прямо на шкільному спортмайданчику. Всі однокласники аплодують, але при цьому не можуть дихати від смороду — щастя такий сморід!"
+  },
+  run: {
+    text: "Анатолій приходить у лють і починає закидати Умуті часником, кричачи: “Оцінка буде відповідна!!!”",
+    choices: [
+      { text: "Бігти в підвал", next: "basement" },
+      { text: "Бігти на дах", next: "roof" }
+    ]
+  },
+  basement: {
+    text: "Умуті тікає до підвалу, бачить Хенджина, але його грубо хапає Ольга Валерівна, а Анатолій Петренко наздоганяє його.",
+    choices: [
+      { text: "Переграти", next: "start" }
+    ],
+    ending: "Умуті стає живим смачним гарніром для всіх шкільних котів і кроликів. Анатолій сміється, Ольга Валерівна веде урок про дисципліну, а Хенджин нарешті може спокійно пити чай."
+  },
+  roof: {
+    text: "Умуті біжить нагору, але спотикається об часник, який залишив Анатолій Петренко, і летить з даху в небеса.",
+    choices: [
+      { text: "Переграти", next: "start" }
+    ],
+    ending: "Умуті нарешті падає з даху і помирає, а школа зітхає з полегшенням. Нарешті всі щасливі — навіть Анатолій Петренко, бо йому ніхто не заважає кидати часник!"
+  }
+};
+
+function showScene(sceneKey) {
+  const scene = scenes[sceneKey];
+  let html = <p>${scene.text}</p>;
+  if (scene.ending) html += <p><b>Кінцівка:</b> ${scene.ending}</p>;
+  if (scene.choices) {
+    scene.choices.forEach(c => {
+      html += <button onclick="showScene('${c.next}')">${c.text}</button>;
+    });
+  }
+  game.innerHTML = html;
+}
+
+showScene('start');
+</script>
+</body>
+</html>
